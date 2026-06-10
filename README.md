@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IMPRIMERIE — Marquette frontend
 
-## Getting Started
+Application **Next.js** (App Router) servant de **maquette interactive** pour le logiciel de gestion d'une imprimerie.
 
-First, run the development server:
+## Démarrage
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Écrans disponibles
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | Écran |
+|-------|--------|
+| `/` | Tableau de bord (KPIs, commandes récentes, graphique) |
+| `/commandes` | Liste des commandes avec filtres |
+| `/commandes/nouvelle` | Formulaire nouvelle commande |
+| `/commandes/[id]` | Détail commande (articles, paiements, fichiers) |
+| `/commandes/[id]/paiement` | Enregistrer un paiement |
+| `/production` | Suivi de production (onglets + barres de progression) |
+| `/livraisons` | **Soldes à percevoir à la livraison** (priorité démo client) |
+| `/livraison/[id]` | Livraison + encaissement solde + signature |
+| `/caisse` | Gestion de caisse |
+| `/rapports` | Rapports et graphiques CA |
+| `/clients`, `/devis`, `/paiements`, `/produits`, `/parametres` | Modules associés |
 
-## Learn More
+## Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Next.js 16** + TypeScript
+- **Tailwind CSS**
+- **Lucide React** (icônes)
+- **Recharts** (graphiques)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Les données sont **mockées** dans `src/lib/mock-data.ts` — aucune API backend.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Démo « paiement différé » (problème client)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Tableau de bord : bannière + liste des soldes à la livraison
+- Parcours visuel sur chaque commande : acompte → production → livraison
+- `/livraisons` : commandes prêtes avec solde dû (ex. CMD-2024-0055, 0057)
+- Détail avec solde : `/commandes/CMD-2024-0056`

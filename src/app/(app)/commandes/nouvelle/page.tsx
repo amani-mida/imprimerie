@@ -5,8 +5,9 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { TableScroll } from "@/components/ui/TableScroll";
-import { clients, products } from "@/lib/mock-data";
+import { products, type Client } from "@/lib/mock-data";
 import { formatCurrency } from "@/lib/utils";
+import { ClientSelector } from "@/components/clients/ClientSelector";
 import { Plus, Trash2 } from "lucide-react";
 
 interface LineRow {
@@ -17,6 +18,7 @@ interface LineRow {
 }
 
 export default function NouvelleCommandePage() {
+  const [selectedClient, setSelectedClient] = useState<Client | null>(null);
   const [lines, setLines] = useState<LineRow[]>([
     { id: 1, product: products[0], quantity: 1000, unitPrice: 25 },
   ]);
@@ -49,25 +51,10 @@ export default function NouvelleCommandePage() {
           l&apos;acompte — le client paiera le solde à la livraison. Pas besoin
           d&apos;encaisser 100 % maintenant (contrairement à une caisse classique).
         </div>
-        <Card title="Informations client">
+        <Card title="Client">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">
-                Client
-              </label>
-              <select className="w-full">
-                {clients.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">
-                Téléphone
-              </label>
-              <input type="tel" defaultValue={clients[0].phone} />
+            <div className="sm:col-span-2">
+              <ClientSelector onClientChange={setSelectedClient} />
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-slate-500">
@@ -211,10 +198,14 @@ export default function NouvelleCommandePage() {
             </p>
           </div>
           <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:gap-3">
-            <Button variant="outline" className="w-full sm:w-auto">
+            <Button
+              variant="outline"
+              className="w-full sm:w-auto"
+              disabled={!selectedClient}
+            >
               Enregistrer en brouillon
             </Button>
-            <Button className="w-full sm:w-auto">
+            <Button className="w-full sm:w-auto" disabled={!selectedClient}>
               Enregistrer + encaisser l&apos;acompte
             </Button>
           </div>

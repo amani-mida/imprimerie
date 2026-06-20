@@ -1,10 +1,12 @@
 import { AppLayout } from "@/components/layout/AppLayout";
+import { AdminSettingsLinks } from "@/components/admin/AdminSettingsLinks";
 import { Card } from "@/components/ui/Card";
 
 export default function ParametresPage() {
   return (
     <AppLayout title="Paramètres">
       <div className="mx-auto max-w-2xl space-y-6">
+        <AdminSettingsLinks />
         <Card title="Informations imprimerie">
           <div className="space-y-4">
             <div>
@@ -17,13 +19,13 @@ export default function ParametresPage() {
               <label className="mb-1 block text-xs font-medium text-slate-500">
                 Adresse
               </label>
-              <input type="text" defaultValue="Dakar, Sénégal" />
+              <input type="text" placeholder="Adresse de l'imprimerie" />
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-slate-500">
                 Téléphone
               </label>
-              <input type="tel" defaultValue="+221 33 000 00 00" />
+              <input type="tel" defaultValue="+225 27 20 00 00 00" />
             </div>
           </div>
         </Card>

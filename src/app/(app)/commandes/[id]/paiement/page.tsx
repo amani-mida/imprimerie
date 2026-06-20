@@ -5,6 +5,7 @@ import { use } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { PAYMENT_MODES } from "@/lib/branding";
 import { orders } from "@/lib/mock-data";
 import { formatCurrency } from "@/lib/utils";
 
@@ -77,11 +78,9 @@ export default function PaiementPage({
                 Mode de paiement
               </label>
               <select className="w-full">
-                <option>Espèces</option>
-                <option>Virement bancaire</option>
-                <option>Mobile Money</option>
-                <option>Chèque</option>
-                <option>Carte bancaire</option>
+                {PAYMENT_MODES.map((mode) => (
+                  <option key={mode}>{mode}</option>
+                ))}
               </select>
             </div>
             <div>

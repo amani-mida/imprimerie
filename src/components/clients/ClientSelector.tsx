@@ -235,7 +235,7 @@ export function ClientSelector({ onClientChange }: ClientSelectorProps) {
                 type="tel"
                 value={newPhone}
                 onChange={(e) => setNewPhone(e.target.value)}
-                placeholder="+221 77 000 00 00"
+                placeholder="+225 07 00 00 00 00"
                 autoFocus
               />
             </div>

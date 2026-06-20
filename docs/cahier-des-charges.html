@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cahier des charges — IMPRIMERIE v1.0</title>
+  <style>
+    @page { size: A4; margin: 20mm 18mm 24mm 18mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      color: #1e293b;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 0;
+    }
+    .cover {
+      page-break-after: always;
+      min-height: 250mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 0;
+      border-bottom: 4px solid #1e3a5f;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: #1e3a5f;
+      color: white;
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 24px;
+    }
+    .cover h1 {
+      font-size: 32pt;
+      font-weight: 800;
+      color: #1e3a5f;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .cover h2 {
+      font-size: 16pt;
+      font-weight: 400;
+      color: #475569;
+      margin: 0 0 40px;
+    }
+    .cover-meta { font-size: 10pt; color: #64748b; line-height: 2; }
+    .cover-meta strong { color: #1e293b; }
+    h1.section {
+      font-size: 16pt;
+      color: #1e3a5f;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin: 28px 0 14px;
+      page-break-after: avoid;
+    }
+    h2 { font-size: 12pt; color: #1e3a5f; margin: 18px 0 8px; page-break-after: avoid; }
+    h3 { font-size: 10.5pt; color: #334155; margin: 14px 0 6px; }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 0 0 12px; padding-left: 22px; }
+    li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+      margin: 10px 0 16px;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #f1f5f9;
+      color: #1e3a5f;
+      font-weight: 700;
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid #e2e8f0;
+    }
+    td {
+      padding: 6px 10px;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .box {
+      background: #f0f4f8;
+      border-left: 4px solid #1e3a5f;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+    .box-warn {
+      background: #fff7ed;
+      border-left-color: #f97316;
+    }
+    .box-ok {
+      background: #ecfdf5;
+      border-left-color: #10b981;
+    }
+    .tag {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 8pt;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-right: 4px;
+    }
+    .tag-v1 { background: #dbeafe; color: #1d4ed8; }
+    .tag-v2 { background: #fef3c7; color: #b45309; }
+    .tag-mock { background: #f3e8ff; color: #7c3aed; }
+    .toc { page-break-after: always; }
+    .toc ol { font-size: 11pt; line-height: 2; }
+    .footer-note {
+      font-size: 8.5pt;
+      color: #94a3b8;
+      margin-top: 30px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+    }
+    .page-break { page-break-before: always; }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 3px; font-size: 9pt; }
+    .flow {
+      font-family: monospace;
+      font-size: 9pt;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      white-space: pre-line;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- COUVERTURE -->
+<div class="cover">
+  <div class="cover-badge">Document de spécification</div>
+  <h1>IMPRIMERIE</h1>
+  <h2>Cahier des charges complet — Maquette interactive v1.0</h2>
+  <div class="cover-meta">
+    <strong>Projet :</strong> Logiciel de gestion pour imprimerie<br />
+    <strong>Marché cible :</strong> Côte d'Ivoire (FCFA, +225, mobile money)<br />
+    <strong>Type de livrable :</strong> Maquette frontend Next.js (données simulées)<br />
+    <strong>Version document :</strong> 1.0 — Juin 2026<br />
+    <strong>Statut :</strong> Spécification alignée sur l'implémentation réalisée
+  </div>
+</div>
+
+<!-- SOMMAIRE -->
+<div class="toc">
+  <h1 class="section">Sommaire</h1>
+  <ol>
+    <li>Contexte et objectifs</li>
+    <li>Public cible et contexte local</li>
+    <li>Périmètre du projet</li>
+    <li>Acteurs, rôles et droits d'accès</li>
+    <li>Architecture technique</li>
+    <li>Module Authentification</li>
+    <li>Module Tableau de bord</li>
+    <li>Module Clients</li>
+    <li>Module Devis</li>
+    <li>Module Commandes</li>
+    <li>Module Paiements et workflow financier</li>
+    <li>Module Production</li>
+    <li>Module Livraisons</li>
+    <li>Module Signature électronique</li>
+    <li>Module Caisse</li>
+    <li>Module Produits / Services</li>
+    <li>Module Rapports</li>
+    <li>Module Paramètres et administration CEO</li>
+    <li>Règles métier transverses</li>
+    <li>Exigences UX / UI</li>
+    <li>Données et persistance (maquette)</li>
+    <li>Hors périmètre v1 et feuille de route v2</li>
+    <li>Comptes de démonstration</li>
+    <li>Critères d'acceptation de la maquette</li>
+  </ol>
+</div>
+
+<!-- 1 -->
+<h1 class="section">1. Contexte et objectifs</h1>
+<p>
+  Les imprimeries en Côte d'Ivoire fonctionnent souvent avec un <strong>paiement différé</strong> :
+  le client commande, verse un <strong>acompte</strong>, puis règle le <strong>solde à la livraison</strong>
+  lorsqu'il récupère ses impressions. Ce modèle diffère d'une caisse classique où tout est payé sur place.
+</p>
+<p>
+  Le projet <strong>IMPRIMERIE</strong> vise à fournir une <strong>maquette interactive</strong> d'un logiciel
+  de gestion couvrant l'ensemble du cycle : devis, commandes, production, encaissements, livraisons
+  (comptoir et terrain), signature client, et pilotage CEO.
+</p>
+<div class="box">
+  <strong>Objectif principal :</strong> Démontrer visuellement et fonctionnellement (en simulation) un produit
+  adapté aux imprimeries ivoiriennes, avec un parcours utilisateur moderne, responsive et multi-rôles.
+</div>
+<p><strong>Objectifs secondaires :</strong></p>
+<ul>
+  <li>Valider le workflow « acompte → production → solde à la livraison » avec le client.</li>
+  <li>Présenter les interfaces caisse, production, livreur et CEO.</li>
+  <li>Servir de base au développement backend (v2 production).</li>
+</ul>
+
+<!-- 2 -->
+<h1 class="section">2. Public cible et contexte local</h1>
+<table>
+  <tr><th>Élément</th><th>Spécification</th></tr>
+  <tr><td>Pays</td><td>Côte d'Ivoire</td></tr>
+  <tr><td>Ville de référence</td><td>Abidjan (quartiers : Cocody, Plateau, Yopougon, Marcory, Treichville…)</td></tr>
+  <tr><td>Devise</td><td>FCFA (XOF)</td></tr>
+  <tr><td>Indicatif téléphonique</td><td>+225</td></tr>
+  <tr><td>Modes de paiement</td><td>Espèces, Orange Money, MTN Mobile Money, Moov Money, virement, chèque</td></tr>
+  <tr><td>Langue interface</td><td>Français</td></tr>
+  <tr><td>Domaine email démo</td><td>@imprimerie.ci</td></tr>
+</table>
+<p>Configuration centralisée dans <code>src/lib/branding.ts</code>.</p>
+
+<!-- 3 -->
+<h1 class="section">3. Périmètre du projet</h1>
+<h2>3.1 Inclus dans la maquette v1.0 <span class="tag tag-v1">v1</span></h2>
+<ul>
+  <li>Application web responsive (desktop, tablette, mobile).</li>
+  <li>22 écrans / routes fonctionnelles.</li>
+  <li>Authentification simulée par rôle (4 rôles).</li>
+  <li>Données mockées avec persistance locale (sessionStorage / localStorage).</li>
+  <li>Workflow commande visuel en 5 étapes.</li>
+  <li>Livraison comptoir avec encaissement solde + signature.</li>
+  <li>Livraison terrain avec assignation CEO → livreur + signature.</li>
+  <li>Historique livraisons (CEO).</li>
+  <li>Création comptes livreurs (CEO).</li>
+  <li>Signature tactile (doigt/stylet) + import photo.</li>
+  <li>Graphiques (Recharts) sur dashboard et rapports.</li>
+</ul>
+<h2>3.2 Exclu de la v1.0 <span class="tag tag-v2">v2</span></h2>
+<ul>
+  <li>Backend API, base de données réelle, authentification sécurisée (JWT, OAuth).</li>
+  <li>Envoi SMS / WhatsApp avec lien de signature client à distance.</li>
+  <li>Page publique <code>/sign/[token]</code> pour signature sans compte.</li>
+  <li>Facturation légale (NINEA, TVA, factures normalisées).</li>
+  <li>Notifications push, impression thermique, multi-agences.</li>
+</ul>
+
+<!-- 4 -->
+<h1 class="section page-break">4. Acteurs, rôles et droits d'accès</h1>
+<table>
+  <tr><th>Rôle</th><th>Libellé</th><th>Accès principal</th><th>Restrictions</th></tr>
+  <tr>
+    <td><code>admin</code></td>
+    <td>CEO / Administrateur</td>
+    <td>Tous les modules + administration</td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>caisse</code></td>
+    <td>Caisse & comptoir</td>
+    <td>Dashboard, commandes, livraisons comptoir, caisse, paiements</td>
+    <td>Pas d'assignations terrain, historique CEO, comptes livreurs</td>
+  </tr>
+  <tr>
+    <td><code>production</code></td>
+    <td>Production</td>
+    <td>Dashboard, commandes, production, clients, devis</td>
+    <td>Pas de livraisons ni caisse admin</td>
+  </tr>
+  <tr>
+    <td><code>livreur</code></td>
+    <td>Livreur</td>
+    <td><code>/mes-livraisons</code> uniquement</td>
+    <td>Aucun autre module</td>
+  </tr>
+</table>
+<p>
+  Contrôle d'accès via <code>AuthGuard</code> et <code>canAccessPath()</code>.
+  Redirection post-login selon le rôle (livreur → <code>/mes-livraisons</code>, autres → <code>/</code>).
+  Navigation sidebar filtrée par rôle avec badges de notification.
+</p>
+
+<!-- 5 -->
+<h1 class="section">5. Architecture technique</h1>
+<table>
+  <tr><th>Couche</th><th>Technologie</th></tr>
+  <tr><td>Framework</td><td>Next.js 16 (App Router)</td></tr>
+  <tr><td>Langage</td><td>TypeScript</td></tr>
+  <tr><td>UI</td><td>React 19, Tailwind CSS 4</td></tr>
+  <tr><td>Icônes</td><td>Lucide React</td></tr>
+  <tr><td>Graphiques</td><td>Recharts</td></tr>
+  <tr><td>Typographie</td><td>Plus Jakarta Sans (Google Fonts)</td></tr>
+  <tr><td>Données v1</td><td>Mock (<code>mock-data.ts</code>) + sessionStorage / localStorage</td></tr>
+</table>
+<h2>Structure des dossiers clés</h2>
+<ul>
+  <li><code>src/app/(app)/</code> — Pages protégées de l'application</li>
+  <li><code>src/app/login/</code> — Page de connexion</li>
+  <li><code>src/components/</code> — Composants UI, layout, auth, delivery, orders</li>
+  <li><code>src/lib/</code> — Logique métier (auth, deliveries, order-state, workflow, branding)</li>
+</ul>
+
+<!-- 6 -->
+<h1 class="section">6. Module Authentification</h1>
+<p><strong>Route :</strong> <code>/login</code></p>
+<h3>Fonctionnalités</h3>
+<ul>
+  <li>Formulaire email / mot de passe.</li>
+  <li>Comptes démo en un clic (connexion directe sans saisie).</li>
+  <li>Accès rapide interface livreur (bouton dédié).</li>
+  <li>Redirection automatique si session active.</li>
+  <li>Déconnexion depuis la sidebar.</li>
+</ul>
+<h3>UX login</h3>
+<ul>
+  <li>Layout split : panneau branding (desktop) + carte formulaire flottante.</li>
+  <li>Chips de rôle sur les comptes démo (CEO, Caisse, Livreur).</li>
+  <li>Mention « Côte d'Ivoire · FCFA ».</li>
+</ul>
+
+<!-- 7 -->
+<h1 class="section page-break">7. Module Tableau de bord</h1>
+<p><strong>Route :</strong> <code>/</code> — Rôles : admin, caisse, production</p>
+<h3>Contenu</h3>
+<ul>
+  <li>Bannière explicative « paiement différé » avec CTA vers livraisons si soldes en attente.</li>
+  <li>4 KPIs : acomptes du jour, reste à encaisser, soldes à la livraison, commandes en production.</li>
+  <li>Tableau « À livrer aujourd'hui » (commandes prêtes avec solde).</li>
+  <li>Tableau commandes récentes avec statut et phase de paiement.</li>
+  <li>Graphique répartition des statuts commandes (camembert).</li>
+</ul>
+
+<!-- 8 -->
+<h1 class="section">8. Module Clients</h1>
+<table>
+  <tr><th>Route</th><th>Fonction</th></tr>
+  <tr><td><code>/clients</code></td><td>Liste des clients</td></tr>
+  <tr><td><code>/clients/nouveau</code></td><td>Création client (nom, téléphone +225, adresse)</td></tr>
+  <tr><td><code>/clients/[id]</code></td><td>Fiche client : historique commandes et devis, CA, encours</td></tr>
+</table>
+<p>Composant <code>ClientSelector</code> : recherche + création inline utilisé sur nouvelle commande et nouveau devis.</p>
+
+<!-- 9 -->
+<h1 class="section">9. Module Devis</h1>
+<table>
+  <tr><th>Route</th><th>Fonction</th></tr>
+  <tr><td><code>/devis</code></td><td>Liste des devis avec filtres</td></tr>
+  <tr><td><code>/devis/nouveau</code></td><td>Création devis (client, lignes produits, total)</td></tr>
+  <tr><td><code>/devis/[id]</code></td><td>Détail devis, conversion en commande (simulé)</td></tr>
+</table>
+
+<!-- 10 -->
+<h1 class="section">10. Module Commandes</h1>
+<table>
+  <tr><th>Route</th><th>Fonction</th></tr>
+  <tr><td><code>/commandes</code></td><td>Liste avec filtres par statut</td></tr>
+  <tr><td><code>/commandes/nouvelle</code></td><td>Nouvelle commande (ClientSelector, lignes, acompte suggéré 50%)</td></tr>
+  <tr><td><code>/commandes/[id]</code></td><td>Détail : workflow, client, articles, paiements, fichiers joints</td></tr>
+  <tr><td><code>/commandes/[id]/paiement</code></td><td>Enregistrer acompte ou solde (modes CI)</td></tr>
+</table>
+<h3>Statuts commande</h3>
+<p><code>brouillon</code> · <code>en_attente</code> · <code>en_production</code> · <code>pret</code> · <code>livre</code> · <code>annule</code></p>
+
+<!-- 11 -->
+<h1 class="section page-break">11. Module Paiements et workflow financier</h1>
+<h3>Phases de paiement</h3>
+<table>
+  <tr><th>Phase</th><th>Condition</th></tr>
+  <tr><td>Aucun paiement</td><td>paid = 0</td></tr>
+  <tr><td>Acompte partiel</td><td>paid &lt; 50% du total</td></tr>
+  <tr><td>Acompte versé</td><td>paid ≥ 50%, commande pas encore prête</td></tr>
+  <tr><td>Solde à percevoir à la livraison</td><td>statut = pret, solde &gt; 0</td></tr>
+  <tr><td>Commande soldée</td><td>paid ≥ total</td></tr>
+</table>
+<h3>Workflow visuel (5 étapes)</h3>
+<ol>
+  <li>Commande enregistrée</li>
+  <li>Acompte reçu</li>
+  <li>En production</li>
+  <li>Prête à livrer</li>
+  <li>Livrée — solde encaissé</li>
+</ol>
+<p><strong>Route :</strong> <code>/paiements</code> — Vue consolidée des encours et historique.</p>
+
+<!-- 12 -->
+<h1 class="section">12. Module Production</h1>
+<p><strong>Route :</strong> <code>/production</code></p>
+<ul>
+  <li>Onglets par statut (en attente, en production, prêtes).</li>
+  <li>Barres de progression par commande.</li>
+  <li>Affichage opérateur assigné.</li>
+</ul>
+
+<!-- 13 -->
+<h1 class="section">13. Module Livraisons</h1>
+<div class="box box-ok">
+  <strong>Règle métier centrale :</strong> Le type de livraison dépend du solde restant et de l'assignation CEO.
+</div>
+<h3>13.1 Livraison comptoir (soldes)</h3>
+<table>
+  <tr><th>Élément</th><th>Détail</th></tr>
+  <tr><td>Route liste</td><td><code>/livraisons</code></td></tr>
+  <tr><td>Route confirmation</td><td><code>/livraison/[id]</code></td></tr>
+  <tr><td>Acteur</td><td>Caisse / admin</td></tr>
+  <tr><td>Critère</td><td>statut = <code>pret</code> ET solde &gt; 0</td></tr>
+  <tr><td>Actions</td><td>Encaissement solde, signature tablette, passage en <code>livre</code></td></tr>
+</table>
+<h3>13.2 Livraison terrain</h3>
+<table>
+  <tr><th>Élément</th><th>Détail</th></tr>
+  <tr><td>Assignation CEO</td><td><code>/livraisons/assignations</code></td></tr>
+  <tr><td>Liste livreur</td><td><code>/mes-livraisons</code></td></tr>
+  <tr><td>Confirmation</td><td><code>/mes-livraisons/[id]</code></td></tr>
+  <tr><td>Critère assignation</td><td>statut = <code>pret</code> ET commande soldée (solde = 0)</td></tr>
+  <tr><td>Actions CEO</td><td>Assigner livreur, adresse, instructions ; modifier / retirer assignation</td></tr>
+  <tr><td>Actions livreur</td><td>Confirmer livraison + signature sur place</td></tr>
+</table>
+<h3>13.3 Historique livraisons (CEO)</h3>
+<p><strong>Route :</strong> <code>/livraisons/historique</code></p>
+<p>Journal : qui a livré quoi, type (comptoir/terrain), montant encaissé, preuve signature, date.</p>
+<h3>13.4 Schéma des flux</h3>
+<div class="flow">COMMANDE PRÊTE
+├── Solde &gt; 0  →  Comptoir (/livraisons)  →  Caisse encaisse + signature  →  livre
+└── Solde = 0   →  CEO assigne livreur (/livraisons/assignations)
+                  →  Livreur livre (/mes-livraisons)  →  signature  →  livre
+                  →  Historique CEO (/livraisons/historique)</div>
+
+<!-- 14 -->
+<h1 class="section page-break">14. Module Signature électronique</h1>
+<p>Composant <code>SignaturePad</code> intégré dans <code>DeliveryConfirmForm</code>.</p>
+<h3>Modes de signature</h3>
+<ul>
+  <li><strong>Dessin à la main</strong> : Pointer Events (doigt + souris), pression/vitesse variable, encre réaliste, fond papier, ligne de signature, curseur stylo desktop.</li>
+  <li><strong>Import photo/scan</strong> : PNG, JPEG, WebP — alternative au dessin.</li>
+</ul>
+<h3>Conditions de validation livraison</h3>
+<ul>
+  <li>Signature obligatoire.</li>
+  <li>Comptoir : case « paiement intégral reçu » si solde &gt; 0.</li>
+  <li>Enregistrement preuve dans historique (<code>signature_tablette</code> ou <code>signature_import</code>).</li>
+</ul>
+<div class="box box-warn">
+  <strong>v2 :</strong> Le client ne se connecte pas. En production, un lien SMS/WhatsApp mènera vers <code>/sign/[token]</code> pour signature à distance.
+</div>
+
+<!-- 15 -->
+<h1 class="section">15. Module Caisse</h1>
+<p><strong>Route :</strong> <code>/caisse</code></p>
+<ul>
+  <li>Solde d'ouverture, entrées, sorties, solde courant.</li>
+  <li>Journal des mouvements de caisse (mock).</li>
+</ul>
+
+<!-- 16 -->
+<h1 class="section">16. Module Produits / Services</h1>
+<p><strong>Route :</strong> <code>/produits</code></p>
+<p>Catalogue : Flyers, Cartes de visite, Affiches, Brochures, Banderoles, Menus, Enveloppes, Tampons — avec prix unitaire FCFA.</p>
+
+<!-- 17 -->
+<h1 class="section">17. Module Rapports</h1>
+<p><strong>Route :</strong> <code>/rapports</code> — Accès CEO</p>
+<ul>
+  <li>KPIs : CA total, acomptes perçus, soldes encaissés.</li>
+  <li>Top produits par quantité et revenu.</li>
+  <li>Graphique évolution CA (Recharts).</li>
+</ul>
+
+<!-- 18 -->
+<h1 class="section">18. Module Paramètres et administration CEO</h1>
+<table>
+  <tr><th>Route</th><th>Fonction</th></tr>
+  <tr><td><code>/parametres</code></td><td>Infos imprimerie, préférences, liens admin CEO</td></tr>
+  <tr><td><code>/parametres/utilisateurs</code></td><td>Création comptes livreurs (nom, email, mot de passe)</td></tr>
+  <tr><td><code>/livraisons/assignations</code></td><td>Assignation commandes terrain aux livreurs</td></tr>
+  <tr><td><code>/livraisons/historique</code></td><td>Journal livraisons</td></tr>
+</table>
+<p>Lien « Interface livreur » pour prévisualiser l'espace livreur (switch de compte démo).</p>
+
+<!-- 19 -->
+<h1 class="section page-break">19. Règles métier transverses</h1>
+<ol>
+  <li>Une commande <code>pret</code> avec solde &gt; 0 apparaît dans la file comptoir, pas dans les assignations terrain.</li>
+  <li>Une commande <code>pret</code> soldée peut être assignée à un livreur par le CEO.</li>
+  <li>À la confirmation livraison : statut → <code>livre</code>, assignation retirée, entrée historique créée.</li>
+  <li>Les overrides statut/paiement sont en sessionStorage ; assignations et historique en localStorage.</li>
+  <li>Badges sidebar : comptoir (soldes), assignations (à assigner), livreur (mes livraisons).</li>
+  <li>Le livreur n'a accès qu'à ses commandes assignées, non encore livrées, statut <code>pret</code>.</li>
+</ol>
+
+<!-- 20 -->
+<h1 class="section">20. Exigences UX / UI</h1>
+<h3>Design system v1</h3>
+<ul>
+  <li>Palette : bleu marine (#1e3a5f), accent orange (#f97316), fond clair dégradé.</li>
+  <li>Composants : Cards arrondies (2xl), boutons avec ombre et micro-interaction, badges ring.</li>
+  <li>KPIs avec barre d'accent colorée et hover lift.</li>
+  <li>Sidebar sombre avec indicateur actif (barre orange) et profil utilisateur.</li>
+  <li>Header sticky glassmorphism (backdrop-blur).</li>
+  <li>Animation fade-in à l'entrée des pages.</li>
+</ul>
+<h3>Responsive</h3>
+<ul>
+  <li>Sidebar drawer mobile avec overlay flou.</li>
+  <li>Tableaux scrollables horizontalement (<code>TableScroll</code>).</li>
+  <li>Grilles adaptatives (1 → 2 → 4 colonnes).</li>
+  <li>Signature pad utilisable au doigt sur tablette/mobile.</li>
+</ul>
+<h3>Accessibilité (cible)</h3>
+<ul>
+  <li>Labels sur les champs formulaire.</li>
+  <li>Boutons menu avec aria-label.</li>
+  <li>Contraste suffisant sur textes principaux.</li>
+</ul>
+
+<!-- 21 -->
+<h1 class="section">21. Données et persistance (maquette)</h1>
+<table>
+  <tr><th>Stockage</th><th>Contenu</th></tr>
+  <tr><td><code>sessionStorage</code></td><td>Session utilisateur, overrides statut/paiement commandes</td></tr>
+  <tr><td><code>localStorage</code></td><td>Comptes livreurs custom, assignations terrain, historique livraisons</td></tr>
+  <tr><td>Fichier mock</td><td>Clients, commandes, devis, produits, mouvements caisse</td></tr>
+</table>
+<p>Commandes démo notables : CMD-0055/0057 (comptoir soldes), CMD-0058/0059 (terrain assignées), CMD-0060 (à assigner).</p>
+
+<!-- 22 -->
+<h1 class="section">22. Hors périmètre v1 et feuille de route v2</h1>
+<table>
+  <tr><th>Fonctionnalité</th><th>Version</th></tr>
+  <tr><td>API REST / GraphQL + PostgreSQL</td><td>v2</td></tr>
+  <tr><td>Auth sécurisée (hash mdp, JWT, refresh tokens)</td><td>v2</td></tr>
+  <tr><td>Lien signature client (SMS/WhatsApp)</td><td>v2</td></tr>
+  <tr><td>Page publique <code>/sign/[token]</code></td><td>v2</td></tr>
+  <tr><td>Notifications temps réel</td><td>v2</td></tr>
+  <tr><td>Multi-imprimerie / multi-agence</td><td>v2+</td></tr>
+  <tr><td>Export PDF factures / bons de livraison</td><td>v2</td></tr>
+  <tr><td>Dashboard branché sur données temps réel post-livraison</td><td>v2</td></tr>
+</table>
+
+<!-- 23 -->
+<h1 class="section page-break">23. Comptes de démonstration</h1>
+<table>
+  <tr><th>Rôle</th><th>Nom</th><th>Email</th><th>Mot de passe</th><th>Page d'accueil</th></tr>
+  <tr><td>CEO</td><td>Kouassi N'Guessan</td><td>admin@imprimerie.ci</td><td>admin123</td><td>/</td></tr>
+  <tr><td>Caisse</td><td>Aya Koné</td><td>caisse@imprimerie.ci</td><td>caisse123</td><td>/</td></tr>
+  <tr><td>Livreur</td><td>Yao Diabaté</td><td>livreur@imprimerie.ci</td><td>livreur123</td><td>/mes-livraisons</td></tr>
+</table>
+<p>Accès rapide livreur disponible depuis la page login et l'espace CEO.</p>
+
+<!-- 24 -->
+<h1 class="section">24. Critères d'acceptation de la maquette</h1>
+<ol>
+  <li>L'application démarre avec <code>npm run dev</code> et build sans erreur (<code>npm run build</code>).</li>
+  <li>Connexion par rôle fonctionne avec redirection appropriée.</li>
+  <li>Le parcours acompte → solde à la livraison est visible sur le dashboard et les fiches commande.</li>
+  <li>Une livraison comptoir peut être confirmée avec encaissement et signature.</li>
+  <li>Le CEO peut assigner une commande soldée à un livreur.</li>
+  <li>Le livreur voit ses assignations et peut confirmer une livraison terrain avec signature.</li>
+  <li>L'historique CEO affiche les livraisons comptoir et terrain.</li>
+  <li>Le CEO peut créer un compte livreur supplémentaire.</li>
+  <li>L'interface est utilisable sur mobile (menu drawer, tableaux scrollables, signature tactile).</li>
+  <li>Les données mock reflètent le contexte ivoirien (FCFA, +225, Orange Money).</li>
+</ol>
+
+<h2>Annexe A — Liste des routes</h2>
+<table>
+  <tr><th>Route</th><th>Module</th></tr>
+  <tr><td>/login</td><td>Connexion</td></tr>
+  <tr><td>/</td><td>Tableau de bord</td></tr>
+  <tr><td>/clients, /clients/nouveau, /clients/[id]</td><td>Clients</td></tr>
+  <tr><td>/commandes, /commandes/nouvelle, /commandes/[id], /commandes/[id]/paiement</td><td>Commandes</td></tr>
+  <tr><td>/devis, /devis/nouveau, /devis/[id]</td><td>Devis</td></tr>
+  <tr><td>/production</td><td>Production</td></tr>
+  <tr><td>/livraisons, /livraison/[id]</td><td>Livraison comptoir</td></tr>
+  <tr><td>/livraisons/assignations, /livraisons/historique</td><td>Admin livraisons</td></tr>
+  <tr><td>/mes-livraisons, /mes-livraisons/[id]</td><td>Livreur</td></tr>
+  <tr><td>/paiements</td><td>Paiements</td></tr>
+  <tr><td>/caisse</td><td>Caisse</td></tr>
+  <tr><td>/produits</td><td>Produits</td></tr>
+  <tr><td>/rapports</td><td>Rapports</td></tr>
+  <tr><td>/parametres, /parametres/utilisateurs</td><td>Paramètres</td></tr>
+</table>
+
+<div class="footer-note">
+  Document généré automatiquement à partir de l'implémentation IMPRIMERIE v1.0 — Maquette frontend Next.js.<br />
+  Côte d'Ivoire · FCFA · Juin 2026
+</div>
+
+</body>
+</html>

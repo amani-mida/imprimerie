@@ -1,36 +1,58 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { TableScroll } from "@/components/ui/TableScroll";
 import { PaymentPhaseBadge } from "@/components/orders/PaymentPhaseBadge";
-import { orders } from "@/lib/mock-data";
+import { getMergedOrders } from "@/lib/order-state";
 import {
   getBalance,
   getOrdersReadyForDeliveryWithBalance,
   getTotalDueAtDelivery,
 } from "@/lib/order-workflow";
+import type { Order } from "@/lib/mock-data";
 import { formatCurrency, formatDate } from "@/lib/utils";
-import { Truck, CreditCard, AlertCircle } from "lucide-react";
+import { getSession, isAdmin } from "@/lib/auth";
+import { Truck, CreditCard, AlertCircle, History } from "lucide-react";
 
 export default function LivraisonsPage() {
-  const readyWithBalance = getOrdersReadyForDeliveryWithBalance(orders);
-  const totalDue = getTotalDueAtDelivery(orders);
+  const [readyWithBalance, setReadyWithBalance] = useState<Order[]>([]);
+  const [totalDue, setTotalDue] = useState(0);
+  const [showHistory, setShowHistory] = useState(false);
+
+  useEffect(() => {
+    setShowHistory(isAdmin(getSession()));
+    const merged = getMergedOrders();
+    setReadyWithBalance(getOrdersReadyForDeliveryWithBalance(merged));
+    setTotalDue(getTotalDueAtDelivery(merged));
+  }, []);
 
   return (
-    <AppLayout title="Soldes à percevoir à la livraison">
+    <AppLayout
+      title="Livraisons comptoir — soldes"
+      action={
+        showHistory ? (
+          <Button variant="outline" href="/livraisons/historique">
+            <History className="h-4 w-4" />
+            Historique
+          </Button>
+        ) : undefined
+      }
+    >
       <div className="mb-6 rounded-xl border border-orange-200 bg-orange-50 p-4">
         <div className="flex gap-3">
           <AlertCircle className="h-5 w-5 shrink-0 text-orange-600" />
           <div>
             <p className="text-sm font-semibold text-orange-900">
-              Le cas que les caisses classiques gèrent mal
+              Livraison au comptoir
             </p>
             <p className="mt-1 text-sm text-orange-800/90">
-              Ces commandes sont <strong>terminées et prêtes</strong>, mais le
-              client n&apos;a pas encore payé le solde. C&apos;est au moment de
-              la remise que vous encaissez le reliquat — pas au passage en caisse
-              initial.
+              Le client vient chercher ses impressions : encaissement du solde +
+              signature sur tablette. Pour les livraisons terrain, voir l&apos;espace{" "}
+              <strong>livreur</strong>.
             </p>
           </div>
         </div>
@@ -44,17 +66,17 @@ export default function LivraisonsPage() {
           </p>
         </Card>
         <Card>
-          <p className="text-sm text-slate-500">Montant à encaisser à la livraison</p>
+          <p className="text-sm text-slate-500">Montant à encaisser</p>
           <p className="mt-1 text-3xl font-bold text-red-600">
             {formatCurrency(totalDue)}
           </p>
         </Card>
       </div>
 
-      <Card title="Liste — prêtes à livrer, solde dû">
+      <Card title="File comptoir — prêtes à livrer, solde dû">
         {readyWithBalance.length === 0 ? (
           <p className="py-8 text-center text-slate-400">
-            Aucune commande en attente de livraison avec solde.
+            Aucune commande en attente au comptoir.
           </p>
         ) : (
           <TableScroll>
@@ -79,9 +101,7 @@ export default function LivraisonsPage() {
                       <td className="font-medium text-[#1e3a5f]">{order.id}</td>
                       <td>{order.client.name}</td>
                       <td>
-                        {order.deadline
-                          ? formatDate(order.deadline)
-                          : "—"}
+                        {order.deadline ? formatDate(order.deadline) : "—"}
                       </td>
                       <td>{formatCurrency(order.total)}</td>
                       <td className="text-emerald-600">

@@ -52,11 +52,11 @@ export default function DashboardPage() {
       </div>
 
       {deliveryQueue.length > 0 && (
-        <Card className="mt-6 border-orange-200" title="À livrer aujourd'hui — solde à percevoir">
-          <p className="-mt-2 mb-4 text-xs text-slate-500">
-            Ces clients ont déjà versé un acompte ; le reliquat se règle à la remise
-            des impressions.
-          </p>
+        <Card
+          className="mt-6 border-amber-200/60"
+          title="À livrer aujourd'hui — solde à percevoir"
+          description="Ces clients ont déjà versé un acompte ; le reliquat se règle à la remise."
+        >
           <TableScroll>
             <table className="data-table">
               <thead>

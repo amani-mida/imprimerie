@@ -19,7 +19,7 @@ export default function NouveauClientPage() {
                 <label className="mb-1 block text-xs font-medium text-slate-500">
                   Téléphone
                 </label>
-                <input type="tel" placeholder="+221 77 000 00 00" />
+                <input type="tel" placeholder="+225 07 00 00 00 00" />
               </div>
               <div>
                 <label className="mb-1 block text-xs font-medium text-slate-500">
@@ -32,7 +32,7 @@ export default function NouveauClientPage() {
               <label className="mb-1 block text-xs font-medium text-slate-500">
                 Adresse
               </label>
-              <input type="text" placeholder="Dakar, Sénégal" />
+              <input type="text" placeholder="Adresse du client" />
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-slate-500">
